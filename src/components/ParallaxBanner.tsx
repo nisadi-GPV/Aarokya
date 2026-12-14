@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { FadeUp, useParallaxEnabled } from "@/components/MotionPrimitives";
+import { FadeUp, useParallaxEnabled } from "./MotionPrimitives";
 
 export function ParallaxBanner() {
-  const bannerRef = useRef<HTMLElement>(null);
+  const bannerRef = useRef<HTMLElement | null>(null);
   const parallaxEnabled = useParallaxEnabled();
 
   const { scrollYProgress } = useScroll({
@@ -15,73 +15,82 @@ export function ParallaxBanner() {
     offset: ["start end", "end start"],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+  // Dramatic yet silky smooth background parallax on desktop
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
 
   return (
     <section
       ref={bannerRef}
-      aria-labelledby="editorial-banner-heading"
-      className="relative isolate flex min-h-[26rem] items-center overflow-hidden bg-[#8D0035] py-20 sm:min-h-[30rem] sm:py-24 lg:min-h-[34rem] lg:py-28"
+      aria-label="Aarokya Dental Care Smile Philosophy"
+      className="relative isolate flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-[#8D0035] py-24 sm:min-h-[540px] sm:py-32 lg:min-h-[600px]"
     >
-      {/* Scroll-linked Parallax Background Image */}
+      {/* Parallax Background Photograph */}
       <motion.div
-        style={parallaxEnabled ? { y: bgY } : undefined}
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 -inset-y-16 -z-20 ${
-          parallaxEnabled ? "will-change-transform" : ""
-        }`}
+        style={parallaxEnabled ? { y: bgY } : { y: 0 }}
+        className="pointer-events-none absolute -inset-y-24 inset-x-0 -z-20 will-change-transform"
       >
         <Image
           src="/images/parallax-banner-smile.jpg"
-          alt=""
+          alt="Close-up of a natural, healthy, confident smile"
           fill
           sizes="100vw"
           className="object-cover object-center"
         />
       </motion.div>
 
-      {/* Deep Burgundy & Editorial Charcoal Gradient Overlays */}
+      {/* Deep Burgundy & Charcoal Translucent Overlay for Luxury Contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#6D0029]/92 via-[#8D0035]/82 to-[#111111]/78"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#6D0029]/86 via-[#8D0035]/76 to-[#111111]/72"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#6D0029]/70 via-transparent to-[#6D0029]/45"
-      />
-
-      {/* Subtle Ambient Accent Line */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E60050] to-transparent opacity-80"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(230,0,80,0.18)_0%,rgba(17,17,17,0.45)_100%)]"
       />
 
-      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
+      {/* Subtle architectural top & bottom accent lines */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+      />
+
+      {/* Centered Editorial Content */}
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <FadeUp>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-white/90 uppercase backdrop-blur-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/95 backdrop-blur-sm">
             Aarokya Dental Care
-          </p>
+          </span>
+        </FadeUp>
 
-          <h2
-            id="editorial-banner-heading"
-            className="mt-6 font-serif text-3xl leading-[1.15] font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.35rem]"
-          >
+        <FadeUp delay={0.1}>
+          <h2 className="mt-6 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             Your Smile. Your Confidence.{" "}
-            <span className="italic text-[#F8F3F5]">Our Care.</span>
+            <span className="italic text-[#FFD1E1]">Our Care.</span>
           </h2>
+        </FadeUp>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Gentle, thorough dentistry thoughtfully delivered in a welcoming
-            clinical setting—helping you feel confident in every smile.
+        <FadeUp delay={0.18}>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg sm:leading-8">
+            Every smile tells a story. Let us help you keep yours healthy and
+            beautiful.
           </p>
+        </FadeUp>
 
-          <div className="mt-9">
+        <FadeUp delay={0.26}>
+          <div className="mt-10 flex justify-center">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#8D0035] shadow-[0_14px_34px_-10px_rgba(17,17,17,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F8F3F5] hover:text-[#E60050] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="btn-luxury-pink group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#8D0035] shadow-xl shadow-black/25 transition-colors hover:bg-[#E60050] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#8D0035] sm:text-[15px]"
             >
-              Get in Touch
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>Get in Touch</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </FadeUp>

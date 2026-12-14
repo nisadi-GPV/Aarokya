@@ -81,6 +81,30 @@ body {
   transform: translateY(0);
 }
 
+.parallax-section {
+  position: relative;
+  min-height: 420px;
+  width: 100%;
+  background-image:
+    linear-gradient(rgba(0, 55, 90, 0.78), rgba(0, 55, 90, 0.78)),
+    var(--parallax-bg-image, url("/images/why-choose-clinic.jpg"));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .parallax-section {
+    min-height: 360px;
+    background-attachment: scroll;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -96,5 +120,9 @@ body {
   .btn-luxury-pink:active {
     transform: none;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .parallax-section {
+    background-attachment: scroll;
   }
 }

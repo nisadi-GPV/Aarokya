@@ -1,32 +1,26 @@
-"use client";
-
-import { MotionConfig } from "framer-motion";
-import { Navbar } from "@/components/Navbar";
-import { HeroSection } from "@/components/HeroSection";
-import { WelcomeSection } from "@/components/WelcomeSection";
-import { ServicesSection } from "@/components/ServicesSection";
-import { ParallaxBanner } from "@/components/ParallaxBanner";
-import { WhyChooseSection } from "@/components/WhyChooseSection";
-import { FeaturedTreatmentsSection } from "@/components/FeaturedTreatmentsSection";
-import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
+import React from "react";
+import { Navbar } from "./Navbar";
+import { HeroSection } from "./HeroSection";
+import { WelcomeSection } from "./WelcomeSection";
+import { ServicesSection } from "./ServicesSection";
+import { ParallaxSection } from "./ParallaxSection";
+import { WhyChooseSection } from "./WhyChooseSection";
+import { FeaturedTreatmentsSection } from "./FeaturedTreatmentsSection";
+import { ContactSection } from "./ContactSection";
 
 export function HomePageClient() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#111111]">
-        <Navbar />
-        <main id="main-content">
-          <HeroSection />
-          <WelcomeSection />
-          <ServicesSection />
-          <ParallaxBanner />
-          <WhyChooseSection />
-          <FeaturedTreatmentsSection />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <>
+      <Navbar />
+      <main id="main-content">
+        <HeroSection />
+        <WelcomeSection />
+        <ServicesSection />
+        <ParallaxSection />
+        <WhyChooseSection />
+        <FeaturedTreatmentsSection />
+        <ContactSection />
+      </main>
+    </>
   );
 }

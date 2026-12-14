@@ -1,112 +1,114 @@
 "use client";
 
-import { ArrowRight, HeartHandshake, Sparkles } from "lucide-react";
-import { FadeUp, ParallaxFrame } from "@/components/MotionPrimitives";
-
-const WELCOME_PILLARS = [
-  {
-    title: "Thoughtful Consultation",
-    description:
-      "Clear explanations, unhurried discussions, and treatment options tailored around your oral health needs.",
-    icon: HeartHandshake,
-  },
-  {
-    title: "Calm Clinical Setting",
-    description:
-      "A clean, reassuring space crafted to help every visitor feel relaxed and cared for from arrival to follow-up.",
-    icon: Sparkles,
-  },
-] as const;
+import React from "react";
+import { ArrowRight } from "lucide-react";
+import { FadeUp, ParallaxFrame } from "./MotionPrimitives";
 
 export function WelcomeSection() {
   return (
     <section
       id="about"
-      aria-labelledby="welcome-heading"
-      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-white py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Asymmetrical Sculpted Parallax Image */}
-          <FadeUp className="relative lg:col-span-6">
-            <div className="relative mx-auto max-w-xl lg:max-w-none">
-              {/* Offset Decorative Border */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-4 -left-4 hidden h-full w-full rounded-[2rem] rounded-br-[5rem] border border-[#8D0035]/20 sm:block"
-              />
+      {/* Subtle light pink architectural accent wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 h-96 w-1/3 bg-gradient-to-bl from-[#F8F3F5] to-transparent opacity-80"
+      />
 
-              {/* Floating Burgundy-Pink Accent Square */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -bottom-5 z-10 h-16 w-16 rounded-2xl bg-gradient-to-br from-[#E60050] to-[#8D0035] shadow-[0_14px_30px_-8px_rgba(141,0,53,0.45)] animate-float-slow sm:h-20 sm:w-20"
-              />
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        {/* Left: Asymmetrical Architectural Clinic Image with Parallax */}
+        <FadeUp className="relative lg:col-span-6">
+          {/* Decorative offset border frame */}
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-5 -right-4 hidden h-[86%] w-[86%] rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-2xl rounded-bl-2xl border-2 border-[#E60050]/18 bg-[#F8F3F5]/60 sm:block"
+          />
 
-              <ParallaxFrame
-                src="/images/welcome-clinic.jpg"
-                alt="Modern, welcoming dental clinic interior at Aarokya Dental Care"
-                className="aspect-[4/3.6] w-full rounded-[2rem] rounded-br-[5rem] bg-[#F4F4F6] shadow-[0_24px_60px_-24px_rgba(17,17,17,0.22)] sm:aspect-[4/3.4]"
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                offset={30}
-              />
+          {/* Deep burgundy subtle corner accent */}
+          <div
+            aria-hidden="true"
+            className="animate-float-reverse absolute -left-5 -top-5 hidden h-20 w-20 rounded-2xl bg-gradient-to-br from-[#8D0035] to-[#E60050] opacity-90 shadow-lg shadow-[#8D0035]/20 sm:flex items-center justify-center"
+          >
+            <div className="h-8 w-8 rounded-full border-2 border-white/60" />
+          </div>
+
+          <ParallaxFrame
+            src="/images/welcome-clinic.jpg"
+            alt="Dentist welcoming and consulting with a smiling patient inside Aarokya Dental Care"
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            offset={32}
+            className="relative aspect-[4/5] w-full rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-2xl rounded-bl-2xl bg-[#F8F3F5] shadow-[0_25px_60px_-20px_rgba(17,17,17,0.16)] sm:aspect-[5/6]"
+          />
+        </FadeUp>
+
+        {/* Right: Welcome Story & CTA */}
+        <div className="lg:col-span-6 lg:pl-4">
+          <FadeUp>
+            <div className="inline-flex items-center gap-3">
+              <span className="h-[2px] w-10 rounded-full bg-[#E60050]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#E60050]">
+                WELCOME TO AAROKYA
+              </span>
             </div>
           </FadeUp>
 
-          {/* Right Column: Editorial Copy & Pillars */}
-          <FadeUp delay={0.1} className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-[#E60050] uppercase">
-              <span
-                aria-hidden="true"
-                className="h-[2px] w-7 rounded-full bg-[#E60050]"
-              />
-              WELCOME TO AAROKYA
-            </p>
-
-            <h2
-              id="welcome-heading"
-              className="mt-4 font-serif text-3xl leading-[1.15] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:text-[2.75rem]"
-            >
+          <FadeUp delay={0.08}>
+            <h2 className="mt-5 font-serif text-3xl font-semibold leading-[1.16] tracking-tight text-[#111111] sm:text-4xl lg:text-[2.9rem]">
               Creating Healthy Smiles with{" "}
               <span className="italic text-[#8D0035]">Care and Precision.</span>
             </h2>
+          </FadeUp>
 
-            <p className="mt-6 text-base leading-relaxed text-[#111111]/72 sm:text-[1.05rem]">
-              At Aarokya Dental Care in Nelliyaddy, we believe great dentistry
-              combines clinical thoroughness with genuine warmth. Whether you
-              are visiting for routine preventive maintenance, restorative work,
-              dental implants, or orthodontic alignment, our focus is on gentle
-              care and lasting oral wellbeing.
+          <FadeUp delay={0.16}>
+            <p className="mt-6 text-base leading-relaxed text-[#111111]/75 sm:text-lg sm:leading-8">
+              At Aarokya Dental Care, we provide a range of dental treatments to
+              support your oral health and smile. From routine dental care to
+              specialised treatments, we aim to make every visit a comfortable
+              experience.
             </p>
+          </FadeUp>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {WELCOME_PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.title}
-                    className="rounded-2xl border border-[#8D0035]/10 bg-[#F8F3F5]/75 p-5 transition-colors duration-200 hover:border-[#E60050]/30 hover:bg-[#F8F3F5]"
-                  >
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#8D0035] shadow-xs ring-1 ring-[#8D0035]/10">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-serif text-lg font-semibold text-[#111111]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#111111]/68">
-                      {pillar.description}
-                    </p>
-                  </div>
-                );
-              })}
+          {/* Subtle clean pillars without inventing stats/qualifications */}
+          <FadeUp delay={0.22}>
+            <div className="mt-8 grid grid-cols-1 gap-4 border-y border-[#F4F4F6] py-6 sm:grid-cols-2">
+              <div className="flex items-start gap-3">
+                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#E60050]" />
+                <div>
+                  <h3 className="text-sm font-semibold text-[#111111]">
+                    Thoughtful Consultation
+                  </h3>
+                  <p className="mt-1 text-sm text-[#111111]/65">
+                    Clear explanations and attentive guidance at every stage of
+                    care.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#8D0035]" />
+                <div>
+                  <h3 className="text-sm font-semibold text-[#111111]">
+                    Calm Clinical Setting
+                  </h3>
+                  <p className="mt-1 text-sm text-[#111111]/65">
+                    A welcoming environment designed around comfort and hygiene.
+                  </p>
+                </div>
+              </div>
             </div>
+          </FadeUp>
 
+          <FadeUp delay={0.28}>
             <div className="mt-9">
               <a
                 href="#services"
-                className="btn-luxury-pink inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8D0035]"
+                className="btn-luxury-pink group inline-flex items-center gap-2.5 rounded-full bg-[#8D0035] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-[#8D0035]/20 hover:bg-[#E60050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E60050] focus-visible:ring-offset-2 sm:text-[15px]"
               >
-                Discover Our Services
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Discover Our Services</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </FadeUp>

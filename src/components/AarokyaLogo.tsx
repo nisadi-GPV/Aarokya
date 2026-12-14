@@ -1,5 +1,5 @@
+import React from "react";
 import Image from "next/image";
-import { CLINIC_INFO } from "@/data/clinic-data";
 
 interface AarokyaLogoProps {
   variant?: "dark" | "light";
@@ -7,6 +7,9 @@ interface AarokyaLogoProps {
   className?: string;
 }
 
+/**
+ * Aarokya Dental Care brand mark using /images/logo.png.
+ */
 export function AarokyaLogo({
   variant = "dark",
   compact = false,
@@ -15,42 +18,47 @@ export function AarokyaLogo({
   const isLight = variant === "light";
 
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <span
-        className={`relative shrink-0 transition-all duration-300 ${
+    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+      {/* Emblem */}
+      <div
+        className={`relative flex shrink-0 items-center justify-center transition-transform duration-300 ${
+          compact ? "h-11 w-11" : "h-12 w-12 sm:h-14 sm:w-14"
+        } ${
           isLight
-            ? "flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-md ring-1 ring-white/25"
-            : compact
-              ? "h-10 w-10"
-              : "h-11 w-11 sm:h-12 sm:w-12"
+            ? "rounded-xl bg-white p-1.5 shadow-md shadow-black/15 ring-1 ring-white/25"
+            : ""
         }`}
       >
         <Image
           src="/images/logo.png"
-          alt={`${CLINIC_INFO.name} emblem`}
-          width={48}
-          height={48}
+          alt="Aarokya Dental Care logo"
+          width={56}
+          height={56}
           priority
           className="h-full w-full object-contain"
         />
-      </span>
+      </div>
 
-      <span className="flex flex-col leading-none">
+      {/* Wordmark */}
+      <div className="flex flex-col leading-none">
         <span
-          className={`font-serif font-semibold tracking-tight transition-all duration-300 ${
-            compact ? "text-base sm:text-lg" : "text-lg sm:text-[1.2rem]"
+          className={`font-serif font-semibold tracking-tight ${
+            compact ? "text-lg" : "text-lg sm:text-[1.35rem]"
           } ${isLight ? "text-white" : "text-[#111111]"}`}
         >
-          {CLINIC_INFO.name}
+          Aarokya{" "}
+          <span className={isLight ? "text-[#FF8AB3]" : "text-[#E60050]"}>
+            Dental Care
+          </span>
         </span>
         <span
-          className={`mt-1 font-sans text-[0.62rem] font-semibold tracking-[0.16em] uppercase sm:text-[0.66rem] ${
-            isLight ? "text-white/80" : "text-[#8D0035]"
+          className={`mt-1 text-[9px] font-medium uppercase tracking-[0.2em] sm:text-[10px] ${
+            isLight ? "text-white/75" : "text-[#8D0035]/80"
           }`}
         >
-          {CLINIC_INFO.tagline}
+          Dental Implant &amp; Orthodontic Center
         </span>
-      </span>
-    </span>
+      </div>
+    </div>
   );
 }
