@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-pink: #E60050;
+  --color-brand-pink-hover: #CC0046;
+  --color-brand-burgundy: #8D0035;
+  --color-brand-burgundy-dark: #6D0029;
+  --color-brand-white: #FFFFFF;
+  --color-brand-black: #111111;
+  --color-brand-light-pink: #F8F3F5;
+  --color-brand-soft-grey: #F4F4F6;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(230, 0, 80, 0.16);
+    color: #8D0035;
+  }
+}
+
+/* Custom floating decorative animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 10s ease-in-out infinite;
+}
+
+/* Editorial subtle shine for premium buttons */
+.btn-luxury-pink {
+  position: relative;
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.btn-luxury-pink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(230, 0, 80, 0.38);
+}
+
+.btn-luxury-pink:active {
+  transform: translateY(0);
+}
+
+/* Fixed-background parallax scrolling section */
+.parallax-section {
+  position: relative;
+  min-height: 420px;
+  width: 100%;
+  background-color: #00375a;
+  background-image:
+    linear-gradient(
+      var(--parallax-overlay, rgba(0, 55, 90, 0.78)),
+      var(--parallax-overlay, rgba(0, 55, 90, 0.78))
+    ),
+    var(--parallax-bg-image, url("/images/parallax-banner-smile.jpg"));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .parallax-section {
+    min-height: 360px;
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-reverse {
+    animation: none;
+  }
+
+  .btn-luxury-pink:hover {
+    transform: none;
+  }
+
+  .parallax-section {
+    background-attachment: scroll;
+  }
+}
