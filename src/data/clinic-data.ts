@@ -1,3 +1,24 @@
+export interface PhoneContact {
+  display: string;
+  href: string;
+}
+
+export interface ClinicInfo {
+  name: string;
+  tagline: string;
+  locationShort: string;
+  address: string;
+  phones: readonly PhoneContact[];
+  email: string;
+  emailHref: string;
+  mapsUrl: string;
+}
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
 export type ServiceCategory =
   | "All"
   | "Preventive & General"
@@ -5,77 +26,86 @@ export type ServiceCategory =
   | "Cosmetic & Orthodontic"
   | "Specialised Care";
 
-export type ServiceIconKey =
-  | "scissors"
-  | "shield-check"
-  | "sparkles"
-  | "activity"
-  | "crown"
-  | "sliders-horizontal"
-  | "sun"
-  | "layers"
-  | "thermometer-snowflake"
-  | "heart-pulse"
-  | "wrench"
-  | "baby"
-  | "gem"
-  | "zap"
-  | "stethoscope";
+export type ServiceIconName =
+  | "ShieldMinus"
+  | "Layers"
+  | "Sparkles"
+  | "Activity"
+  | "Crown"
+  | "Smile"
+  | "Sun"
+  | "ShieldPlus"
+  | "ThermometerSnowflake"
+  | "HeartPulse"
+  | "ShieldCheck"
+  | "Baby"
+  | "Gem"
+  | "Zap"
+  | "Stethoscope";
 
 export interface DentalService {
   id: string;
-  name: string;
-  shortDescription: string;
+  number: string;
+  title: string;
+  description: string;
   category: Exclude<ServiceCategory, "All">;
-  icon: ServiceIconKey;
+  icon: ServiceIconName;
+}
+
+export type WhyChooseIconName =
+  | "Stethoscope"
+  | "HeartHandshake"
+  | "Sparkles"
+  | "Smile";
+
+export interface WhyChooseItem {
+  title: string;
+  description: string;
+  icon: WhyChooseIconName;
 }
 
 export interface FeaturedTreatment {
   id: string;
   number: string;
-  title: string;
   subtitle: string;
+  title: string;
   description: string;
-  details: string[];
+  highlights: readonly [string, string, string];
   image: string;
   imageAlt: string;
-  relatedService: string;
 }
 
-export interface WhyChooseFeature {
-  id: string;
-  title: string;
-  description: string;
-  icon: "grid" | "user-check" | "sparkles" | "users";
-}
-
-export const CLINIC_INFO = {
+export const CLINIC_INFO: ClinicInfo = {
   name: "Aarokya Dental Care",
   tagline: "Dental Implant & Orthodontic Center",
+  locationShort: "Nelliyaddy",
   address: "Petrol Shed Lane, Nelliyaddy",
   phones: [
     { display: "074 070 2241", href: "tel:+94740702241" },
     { display: "075 975 9827", href: "tel:+94759759827" },
   ],
   email: "purushothaman22@gmail.com",
-} as const;
+  emailHref: "mailto:purushothaman22@gmail.com",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Aarokya%20Dental%20Care%2C%20Petrol%20Shed%20Lane%2C%20Nelliyaddy",
+};
 
-export const NAV_LINKS = [
+export const NAV_LINKS: readonly NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Why Choose Us", href: "#why-choose-us" },
   { label: "Contact", href: "#contact" },
-] as const;
+];
 
-export const FOOTER_LINKS = [
+export const FOOTER_QUICK_LINKS: readonly NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Contact Us", href: "#contact" },
-] as const;
+];
 
-export const SERVICE_CATEGORIES: ServiceCategory[] = [
+export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
   "All",
   "Preventive & General",
   "Restorative & Implants",
@@ -83,227 +113,230 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   "Specialised Care",
 ];
 
-/**
- * All 15 treatments from the Aarokya Dental Care clinic service board.
- */
-export const DENTAL_SERVICES: DentalService[] = [
+export const SERVICES: readonly DentalService[] = [
   {
     id: "tooth-extraction",
-    name: "Tooth Extraction",
-    shortDescription:
-      "Careful removal of damaged or problematic teeth with attention to patient comfort.",
+    number: "01",
+    title: "Tooth Extraction",
+    description:
+      "Gentle, carefully managed removal of damaged or problematic teeth with a focus on patient comfort and smooth healing.",
     category: "Preventive & General",
-    icon: "scissors",
+    icon: "ShieldMinus",
   },
   {
     id: "tooth-coloured-filling",
-    name: "Tooth Coloured Filling",
-    shortDescription:
-      "Natural-looking composite restorations designed to blend seamlessly with your teeth.",
-    category: "Restorative & Implants",
-    icon: "shield-check",
+    number: "02",
+    title: "Tooth Coloured Filling",
+    description:
+      "Natural-looking composite restorations matched seamlessly to your enamel shade to repair decay and restore tooth strength.",
+    category: "Preventive & General",
+    icon: "Layers",
   },
   {
-    id: "cleaning-polishing",
-    name: "Cleaning & Polishing",
-    shortDescription:
-      "Thorough scaling and polishing to remove plaque buildup and keep your smile fresh.",
+    id: "cleaning-and-polishing",
+    number: "03",
+    title: "Cleaning & Polishing",
+    description:
+      "Thorough scaling and gentle polishing to remove plaque, tartar, and surface stains for fresher breath and healthier gums.",
     category: "Preventive & General",
-    icon: "sparkles",
+    icon: "Sparkles",
   },
   {
     id: "root-canal-treatment",
-    name: "Root Canal Treatment",
-    shortDescription:
-      "Targeted treatment to address internal tooth infection and help preserve your natural tooth.",
+    number: "04",
+    title: "Root Canal Treatment",
+    description:
+      "Precision endodontic care designed to relieve pain, eliminate deep infection, and preserve your natural tooth structure.",
     category: "Restorative & Implants",
-    icon: "activity",
+    icon: "Activity",
   },
   {
-    id: "crown-bridge",
-    name: "Crown & Bridge",
-    shortDescription:
-      "Custom dental restorations to strengthen worn teeth and replace missing teeth cleanly.",
+    id: "crown-and-bridge",
+    number: "05",
+    title: "Crown & Bridge",
+    description:
+      "Custom-fitted prosthetic crowns and bridges crafted to reinforce weakened teeth and seamlessly replace missing spaces.",
     category: "Restorative & Implants",
-    icon: "crown",
+    icon: "Crown",
   },
   {
     id: "teeth-alignment-clip-treatment",
-    name: "Teeth Alignment / Clip Treatment",
-    shortDescription:
-      "Orthodontic solutions to gradually guide teeth into a balanced, well-aligned smile.",
+    number: "06",
+    title: "Teeth Alignment / Clip Treatment",
+    description:
+      "Structured orthodontic care to gradually align crooked or crowded teeth and support balanced bite harmony.",
     category: "Cosmetic & Orthodontic",
-    icon: "sliders-horizontal",
+    icon: "Smile",
   },
   {
     id: "teeth-bleaching",
-    name: "Teeth Bleaching",
-    shortDescription:
-      "In-clinic whitening treatments to brighten discoloured teeth and refresh your appearance.",
+    number: "07",
+    title: "Teeth Bleaching",
+    description:
+      "Professionally supervised whitening designed to safely lift discolouration and brighten your smile with natural radiance.",
     category: "Cosmetic & Orthodontic",
-    icon: "sun",
+    icon: "Sun",
   },
   {
     id: "dental-implants",
-    name: "Dental Implants",
-    shortDescription:
-      "Long-term tooth replacement options designed for natural appearance and everyday function.",
+    number: "08",
+    title: "Dental Implants",
+    description:
+      "Stable, natural-feeling tooth replacements anchored to restore chewing function, facial support, and everyday confidence.",
     category: "Restorative & Implants",
-    icon: "layers",
+    icon: "ShieldPlus",
   },
   {
     id: "tooth-sensitivity-treatment",
-    name: "Tooth Sensitivity Treatment",
-    shortDescription:
-      "Focused care to identify the cause of sensitivity and ease discomfort from hot or cold foods.",
+    number: "09",
+    title: "Tooth Sensitivity Treatment",
+    description:
+      "Targeted desensitising care to identify enamel or root triggers and bring lasting relief from hot and cold discomfort.",
     category: "Preventive & General",
-    icon: "thermometer-snowflake",
+    icon: "ThermometerSnowflake",
   },
   {
     id: "gum-treatment",
-    name: "Gum Treatment",
-    shortDescription:
-      "Dedicated periodontal care aimed at maintaining healthy, firm, and comfortable gums.",
+    number: "10",
+    title: "Gum Treatment",
+    description:
+      "Focused periodontal therapy to calm gum inflammation, address bleeding, and maintain a strong foundation for your teeth.",
     category: "Preventive & General",
-    icon: "heart-pulse",
+    icon: "HeartPulse",
   },
   {
     id: "tooth-fracture-management",
-    name: "Tooth Fracture Management",
-    shortDescription:
-      "Prompt assessment and restorative care for chipped, cracked, or fractured teeth.",
+    number: "11",
+    title: "Tooth Fracture Management",
+    description:
+      "Prompt, protective restoration for chipped, cracked, or fractured teeth to rebuild appearance and prevent further damage.",
     category: "Restorative & Implants",
-    icon: "wrench",
+    icon: "ShieldCheck",
   },
   {
     id: "paediatric-dental-treatment",
-    name: "Paediatric Dental Treatment",
-    shortDescription:
-      "Gentle, reassuring dental visits tailored to children's developing teeth and oral habits.",
+    number: "12",
+    title: "Paediatric Dental Treatment",
+    description:
+      "Kind, reassuring dental visits tailored for children to guide healthy tooth development and build positive lifelong habits.",
     category: "Specialised Care",
-    icon: "baby",
+    icon: "Baby",
   },
   {
     id: "tooth-jewel",
-    name: "Tooth Jewel",
-    shortDescription:
-      "Subtle decorative tooth gems applied cleanly as a personal aesthetic accent for your smile.",
+    number: "13",
+    title: "Tooth Jewel",
+    description:
+      "Non-invasive cosmetic application of a subtle tooth crystal, bonded safely without drilling or harming your natural enamel.",
     category: "Cosmetic & Orthodontic",
-    icon: "gem",
+    icon: "Gem",
   },
   {
     id: "laser-treatment",
-    name: "Laser Treatment",
-    shortDescription:
-      "Modern laser-assisted dental procedures supporting precise soft-tissue and clinical care.",
+    number: "14",
+    title: "Laser Treatment",
+    description:
+      "Modern dental laser procedures supporting precise soft-tissue care with reduced discomfort and gentle recovery.",
     category: "Specialised Care",
-    icon: "zap",
+    icon: "Zap",
   },
   {
     id: "gum-surgeries",
-    name: "Gum Surgeries",
-    shortDescription:
-      "Specialised surgical gum care to address deeper periodontal concerns and restore gum health.",
+    number: "15",
+    title: "Gum Surgeries",
+    description:
+      "Specialised periodontal surgical procedures performed with care to restore gum architecture and support long-term oral health.",
     category: "Specialised Care",
-    icon: "stethoscope",
+    icon: "Stethoscope",
   },
 ];
 
-export const WHY_CHOOSE_FEATURES: WhyChooseFeature[] = [
+export const WHY_CHOOSE_ITEMS: readonly WhyChooseItem[] = [
   {
-    id: "comprehensive-care",
     title: "Comprehensive Dental Care",
-    description: "A range of dental treatments in one place.",
-    icon: "grid",
+    description:
+      "From routine cleanings and fillings to dental implants, orthodontics, and specialised gum care—all thoughtfully coordinated in one place.",
+    icon: "Stethoscope",
   },
   {
-    id: "personalised-attention",
     title: "Personalised Attention",
-    description: "Care based on individual dental needs.",
-    icon: "user-check",
+    description:
+      "Every appointment begins with clear conversation and attentive listening so your treatment plan reflects your individual comfort and goals.",
+    icon: "HeartHandshake",
   },
   {
-    id: "modern-treatment",
     title: "Modern Treatment Options",
     description:
-      "Access to different dental treatment approaches, including laser treatment.",
-    icon: "sparkles",
+      "Contemporary restorative, cosmetic, and laser-assisted approaches designed for precision, aesthetics, and a calmer chairside experience.",
+    icon: "Sparkles",
   },
   {
-    id: "care-every-smile",
     title: "Care for Every Smile",
-    description: "Dental treatment options for adults and children.",
-    icon: "users",
+    description:
+      "Welcoming, patient-centred dentistry tailored for children, adults, and seniors looking to protect and brighten their smiles.",
+    icon: "Smile",
   },
 ];
 
-export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
+export const FEATURED_TREATMENTS: readonly FeaturedTreatment[] = [
   {
-    id: "dental-implants",
+    id: "featured-dental-implants",
     number: "01",
+    subtitle: "Restorative Excellence",
     title: "Dental Implants",
-    subtitle: "Natural-Looking Tooth Replacement",
     description:
-      "Missing teeth can affect both everyday chewing comfort and the confidence you feel when smiling. Dental implants offer a stable, thoughtfully planned replacement option designed to look and feel closely aligned with your natural teeth.",
-    details: [
-      "Individual consultation to evaluate oral health and suitability",
-      "Designed to support single or multiple tooth replacements",
-      "Careful shade and contour matching for a natural smile appearance",
+      "Missing teeth can affect both confidence and everyday comfort. Dental implants offer a stable, lifelike replacement designed to look, feel, and function in harmony with your natural smile while supporting surrounding structures.",
+    highlights: [
+      "Natural-looking restoration tailored to your smile",
+      "Designed for reliable chewing comfort and stability",
+      "Supports balanced spacing and adjacent tooth alignment",
     ],
     image: "/images/treatment-implants.jpg",
-    imageAlt:
-      "Dental implant consultation model and treatment planning at Aarokya Dental Care",
-    relatedService: "Dental Implants",
+    imageAlt: "Dental implant model and restorative dentistry showcase at Aarokya Dental Care",
   },
   {
-    id: "orthodontic-treatment",
+    id: "featured-orthodontic-treatment",
     number: "02",
+    subtitle: "Alignment & Harmony",
     title: "Orthodontic Treatment",
-    subtitle: "Teeth Alignment & Clip Treatment",
     description:
-      "Well-aligned teeth are easier to clean and contribute to a harmonious, confident smile. Our orthodontic and clip treatments are planned step by step to gently improve alignment for teenagers and adults alike.",
-    details: [
-      "Personalised alignment planning based on your bite and smile goals",
-      "Suitable options for spacing, crowding, and alignment concerns",
-      "Regular follow-up visits to guide steady, comfortable progress",
+      "Well-aligned teeth enhance both appearance and long-term oral hygiene. Our orthodontic clip and alignment treatments gently guide teeth into balanced positions for teens and adults seeking a more confident bite.",
+    highlights: [
+      "Step-by-step alignment planning for lasting balance",
+      "Addresses crowding, spacing, and bite irregularities",
+      "Ongoing monitoring and guidance throughout care",
     ],
     image: "/images/treatment-orthodontics.jpg",
-    imageAlt:
-      "Confident smile showcasing well-aligned teeth through orthodontic treatment",
-    relatedService: "Teeth Alignment / Clip Treatment",
+    imageAlt: "Orthodontic teeth alignment and smile care at Aarokya Dental Care",
   },
   {
-    id: "root-canal-treatment",
+    id: "featured-root-canal-treatment",
     number: "03",
+    subtitle: "Tooth Preservation",
     title: "Root Canal Treatment",
-    subtitle: "Preserving Your Natural Tooth",
     description:
-      "When deep decay or injury reaches the inner pulp of a tooth, root canal treatment helps relieve discomfort while saving the natural tooth structure. We approach every visit calmly and explain each stage clearly.",
-    details: [
-      "Focused on addressing infection while retaining your natural tooth",
-      "Careful cleaning, shaping, and sealing of the tooth canal",
-      "Can be paired with a custom crown when additional strength is needed",
+      "When deep decay or injury reaches the inner pulp of a tooth, timely root canal therapy helps calm discomfort and save your natural tooth. Treatment is carried out with precision and gentle attention at every step.",
+    highlights: [
+      "Focused on relieving toothache and clearing infection",
+      "Preserves your natural tooth rather than extraction",
+      "Calm, carefully paced chairside care for peace of mind",
     ],
     image: "/images/treatment-root-canal.jpg",
-    imageAlt:
-      "Calm, attentive dentist examining a comfortable patient during dental care",
-    relatedService: "Root Canal Treatment",
+    imageAlt: "Precision restorative and root canal dental care at Aarokya Dental Care",
   },
   {
-    id: "teeth-whitening",
+    id: "featured-teeth-whitening",
     number: "04",
+    subtitle: "Radiant Aesthetics",
     title: "Teeth Whitening",
-    subtitle: "Brightening & Teeth Bleaching",
     description:
-      "Everyday beverages and natural ageing can gradually dull tooth enamel. Professional teeth bleaching helps lift surface discolouration thoughtfully so your smile looks fresh, clean, and naturally radiant.",
-    details: [
-      "Clinical evaluation before whitening to check enamel and gum health",
-      "Tailored approach to help achieve an even, natural-looking brightness",
-      "Practical aftercare guidance to help maintain your brighter smile",
+      "Everyday coffee, tea, and natural ageing can gradually dull tooth brightness. Professional teeth bleaching refreshes your enamel safely under clinical supervision, revealing a cleaner, more luminous smile.",
+    highlights: [
+      "Professionally supervised brightening tailored to enamel",
+      "Reduces everyday surface stains and discolouration",
+      "Refreshes smile vibrancy with natural-looking results",
     ],
     image: "/images/treatment-whitening.jpg",
-    imageAlt:
-      "Luminous, natural bright smile representing professional teeth whitening care",
-    relatedService: "Teeth Bleaching",
+    imageAlt: "Bright, confident smile achieved through professional teeth whitening",
   },
 ];

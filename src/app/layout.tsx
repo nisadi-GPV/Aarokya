@@ -19,37 +19,16 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Aarokya Dental Care | Dental Implant & Orthodontic Center",
+  description:
+    "Aarokya Dental Care is a Dental Implant & Orthodontic Center at Petrol Shed Lane, Nelliyaddy, providing comprehensive preventive, restorative, cosmetic, and orthodontic dental treatments.",
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",
-  },
-  description:
-    "Discover comfortable, comprehensive dental care at Aarokya Dental Care in Nelliyaddy — Dental Implants, Orthodontic Treatment, Root Canal Treatment, Teeth Bleaching, Laser Treatment, and complete family dental services.",
-  keywords: [
-    "Aarokya Dental Care",
-    "Dental Implant & Orthodontic Center",
-    "Dental Clinic Nelliyaddy",
-    "Dental Implants",
-    "Orthodontic Treatment",
-    "Root Canal Treatment",
-    "Teeth Bleaching",
-    "Laser Dental Treatment",
-    "Paediatric Dental Treatment",
-  ],
-  openGraph: {
-    title: "Aarokya Dental Care | Dental Implant & Orthodontic Center",
-    description:
-      "Comfortable, comprehensive dental care designed to protect your oral health and bring out your confident smile.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Aarokya Dental Care",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#8D0035",
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -59,11 +38,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
-      <body className="bg-white text-[#111111] antialiased selection:bg-[#E60050]/15 selection:text-[#8D0035]">
+      <body className="bg-white font-sans text-[#111111] antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#8D0035] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>
   );
 }
-
-

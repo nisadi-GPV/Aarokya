@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -9,39 +9,38 @@ import {
   useTransform,
 } from "framer-motion";
 
-/**
- * Returns true when desktop-level scroll parallax should run:
- * disabled for prefers-reduced-motion and simplified on viewports < 768px.
- */
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function useParallaxEnabled(): boolean {
   const prefersReducedMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const updateMatches = () => setIsDesktop(mediaQuery.matches);
+
+    updateMatches();
+    mediaQuery.addEventListener("change", updateMatches);
+    return () => mediaQuery.removeEventListener("change", updateMatches);
   }, []);
 
-  return Boolean(isDesktop && !prefersReducedMotion);
+  return isDesktop && !prefersReducedMotion;
 }
 
 interface FadeUpProps {
-  children: React.ReactNode;
-  delay?: number;
-  duration?: number;
-  y?: number;
+  children: ReactNode;
   className?: string;
+  delay?: number;
+  y?: number;
+  duration?: number;
 }
 
 export function FadeUp({
   children,
+  className,
   delay = 0,
+  y = 24,
   duration = 0.65,
-  y = 26,
-  className = "",
 }: FadeUpProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -51,15 +50,11 @@ export function FadeUp({
 
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration, delay, ease: EDITORIAL_EASE }}
     >
       {children}
     </motion.div>
@@ -69,29 +64,25 @@ export function FadeUp({
 interface ParallaxFrameProps {
   src: string;
   alt: string;
-  sizes: string;
-  priority?: boolean;
-  offset?: number;
-  scale?: number;
   className?: string;
   imageClassName?: string;
+  sizes?: string;
+  priority?: boolean;
+  offset?: number;
+  children?: ReactNode;
 }
 
-/**
- * Smooth scroll-linked image parallax inside a clipped architectural frame.
- * Gracefully disables intensive translation on mobile or reduced-motion.
- */
 export function ParallaxFrame({
   src,
   alt,
-  sizes,
-  priority = false,
-  offset = 36,
-  scale = 1.1,
   className = "",
-  imageClassName = "",
+  imageClassName = "object-cover",
+  sizes = "(max-width: 1024px) 100vw, 50vw",
+  priority = false,
+  offset = 32,
+  children,
 }: ParallaxFrameProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const parallaxEnabled = useParallaxEnabled();
 
   const { scrollYProgress } = useScroll({
@@ -104,22 +95,21 @@ export function ParallaxFrame({
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        style={
-          parallaxEnabled
-            ? { y, scale }
-            : { y: 0, scale: 1 }
-        }
-        className="relative h-full w-full will-change-transform"
+        style={parallaxEnabled ? { y } : undefined}
+        className={`relative h-full w-full ${
+          parallaxEnabled ? "scale-[1.12] will-change-transform" : "scale-100"
+        }`}
       >
         <Image
           src={src}
           alt={alt}
           fill
-          priority={priority}
           sizes={sizes}
-          className={`object-cover ${imageClassName}`}
+          priority={priority}
+          className={imageClassName}
         />
       </motion.div>
+      {children}
     </div>
   );
 }
