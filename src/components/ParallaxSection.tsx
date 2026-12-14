@@ -32,7 +32,7 @@ export function ParallaxSection({
   ctaLabel = "Get in Touch",
   ctaHref = "#contact",
   backgroundImage = "/images/parallax-banner-smile.jpg",
-  overlayColor = "rgba(90, 0, 62, 0.78)",
+  overlayColor = "rgba(86, 0, 59, 0.78)",
   ariaLabel = "Aarokya Dental Care Smile Philosophy",
   id,
 }: ParallaxSectionProps) {

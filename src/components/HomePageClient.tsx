@@ -7,6 +7,7 @@ import { ParallaxSection } from "./ParallaxSection";
 import { WhyChooseSection } from "./WhyChooseSection";
 import { FeaturedTreatmentsSection } from "./FeaturedTreatmentsSection";
 import { ContactSection } from "./ContactSection";
+import { Footer } from "./Footer";
 
 export function HomePageClient() {
   return (
@@ -21,6 +22,7 @@ export function HomePageClient() {
         <FeaturedTreatmentsSection />
         <ContactSection />
       </main>
+      <Footer />
     </>
   );
 }
