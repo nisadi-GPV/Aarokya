@@ -20,7 +20,7 @@ export function WelcomeSection() {
         className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-brand-primary/8 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-[1680px] grid-cols-1 items-center gap-12 px-3 sm:px-5 lg:grid-cols-12 lg:gap-16 lg:px-10 xl:px-12">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Left: Asymmetrical Architectural Clinic Image with Parallax */}
         <FadeUp className="relative lg:col-span-6">
           {/* Decorative offset burgundy border frame */}

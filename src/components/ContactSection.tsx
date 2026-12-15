@@ -26,7 +26,7 @@ export function ContactSection() {
         <div className="hidden lg:block absolute left-10 bottom-20 h-14 w-14 rounded-2xl rotate-12 border border-brand-dark/20" />
       </div>
 
-      <div className="relative mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Editorial Intro & Direct Actions */}
           <div className="lg:col-span-5">

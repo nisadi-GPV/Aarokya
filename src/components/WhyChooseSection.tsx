@@ -24,7 +24,7 @@ export function WhyChooseSection() {
       id="why-choose-us"
       className="relative overflow-hidden bg-gradient-to-b from-brand-warm via-white to-brand-soft/45 pt-20 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14"
     >
-      <div className="mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Heading + Four Feature Cards */}
           <div className="lg:col-span-7">

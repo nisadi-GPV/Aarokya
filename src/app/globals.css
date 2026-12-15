@@ -130,13 +130,12 @@ body {
 
 .parallax-section {
   position: relative;
-  min-height: 440px;
+  min-height: 420px;
   width: 100%;
   background-image:
     linear-gradient(
-      135deg,
-      var(--parallax-overlay-start, rgba(82, 0, 35, 0.88)) 0%,
-      var(--parallax-overlay-end, rgba(160, 5, 65, 0.78)) 100%
+      var(--parallax-overlay, rgba(86, 0, 59, 0.78)),
+      var(--parallax-overlay, rgba(86, 0, 59, 0.78))
     ),
     var(--parallax-bg-image, url("/images/parallax-banner-smile.jpg"));
   background-size: cover;

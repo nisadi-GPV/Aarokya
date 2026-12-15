@@ -31,7 +31,7 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-dark/55 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1680px] px-3 pb-10 pt-16 sm:px-5 lg:px-10 lg:pt-20 xl:px-12">
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Identity Column */}
           <div className="lg:col-span-5">
