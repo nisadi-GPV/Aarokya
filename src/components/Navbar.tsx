@@ -9,11 +9,24 @@ import { CLINIC_INFO, NAV_LINKS } from "@/data/clinic-data";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("#home");
 
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 28);
+
+      const scrollOffset = window.scrollY + 140;
+      let current = "#home";
+      for (const link of NAV_LINKS) {
+        const id = link.href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollOffset) {
+          current = link.href;
+        }
+      }
+      setActiveHref(current);
     };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,7 +43,10 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = () => {
+  const handleNavClick = (href?: string) => {
+    if (href) {
+      setActiveHref(href);
+    }
     setMobileMenuOpen(false);
   };
 
@@ -38,13 +54,13 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? "bg-white/96 shadow-[0_8px_30px_rgba(17,17,17,0.06)] backdrop-blur-md border-b border-[#E60050]/15"
-          : "bg-transparent border-b border-transparent"
+          ? "border-b border-brand-border bg-brand-warm/96 shadow-[0_8px_30px_rgba(82,0,35,0.08)] backdrop-blur-md"
+          : "border-b border-transparent bg-brand-warm/80 backdrop-blur-xs"
       }`}
     >
-      {/* Subtle signature top pink accent line on scroll */}
+      {/* Signature top burgundy accent line on scroll */}
       <div
-        className={`h-[2px] w-full bg-gradient-to-r from-[#8D0035] via-[#E60050] to-[#8D0035] transition-opacity duration-300 ${
+        className={`h-[2px] w-full bg-gradient-to-r from-brand-deep via-brand-primary to-brand-medium transition-opacity duration-300 ${
           isScrolled ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -56,8 +72,8 @@ export function Navbar() {
         {/* Left: Aarokya Dental Care Logo */}
         <a
           href="#home"
-          onClick={handleNavClick}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E60050] rounded-lg"
+          onClick={() => handleNavClick("#home")}
+          className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
           aria-label="Aarokya Dental Care Home"
         >
           <AarokyaLogo variant="dark" />
@@ -66,22 +82,37 @@ export function Navbar() {
         {/* Right: Desktop Navigation Links + CTA */}
         <div className="hidden items-center gap-7 lg:flex">
           <ul className="flex items-center gap-7">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="group relative py-2 text-sm font-medium tracking-wide text-[#111111]/85 transition-colors hover:text-[#E60050] focus:outline-none focus-visible:text-[#E60050]"
-                >
-                  {link.label}
-                  <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 rounded-full bg-[#E60050] transition-transform duration-300 group-hover:scale-x-100" />
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`group relative py-2 text-sm font-medium tracking-wide transition-colors focus:outline-none focus-visible:text-brand-primary ${
+                      isActive
+                        ? "font-semibold text-brand-primary"
+                        : "text-brand-foreground/85 hover:text-brand-primary"
+                    }`}
+                  >
+                    {link.label}
+                    <span
+                      className={`absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-brand-primary transition-transform duration-300 ${
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <a
             href="#contact"
-            className="btn-luxury-pink inline-flex items-center gap-2 rounded-full bg-[#E60050] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#E60050]/25 hover:bg-[#CC0046] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8D0035] focus-visible:ring-offset-2"
+            className="btn-brand-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2"
           >
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />
             <span>Book an Appointment</span>
@@ -93,7 +124,7 @@ export function Navbar() {
           <a
             href={CLINIC_INFO.phones[0].href}
             aria-label={`Call Aarokya Dental Care at ${CLINIC_INFO.phones[0].display}`}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F8F3F5] text-[#E60050] transition-colors hover:bg-[#E60050] hover:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -104,7 +135,7 @@ export function Navbar() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-menu"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-white/90 text-[#111111] shadow-sm transition-colors hover:border-[#E60050]/40 hover:text-[#E60050] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E60050]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white text-brand-foreground shadow-sm transition-colors hover:border-brand-primary/50 hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -124,29 +155,43 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-[#E60050]/10 bg-white shadow-2xl lg:hidden"
+            className="border-t border-brand-border bg-brand-warm shadow-2xl lg:hidden"
           >
             <div className="mx-auto max-w-[1680px] px-3 py-6 sm:px-5">
               <ul className="flex flex-col space-y-1">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={handleNavClick}
-                      className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-[#111111] transition-colors hover:bg-[#F8F3F5] hover:text-[#E60050]"
-                    >
-                      <span>{link.label}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#E60050]/40" />
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeHref === link.href;
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        onClick={() => handleNavClick(link.href)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${
+                          isActive
+                            ? "bg-brand-soft font-semibold text-brand-primary"
+                            : "text-brand-foreground hover:bg-brand-soft/75 hover:text-brand-primary"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span
+                          className={`h-2 w-2 rounded-full transition-colors ${
+                            isActive
+                              ? "bg-brand-primary"
+                              : "bg-brand-primary/35"
+                          }`}
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
 
-              <div className="mt-6 space-y-3 border-t border-[#F4F4F6] pt-6">
+              <div className="mt-6 space-y-3 border-t border-brand-border pt-6">
                 <a
                   href="#contact"
-                  onClick={handleNavClick}
-                  className="btn-luxury-pink flex w-full items-center justify-center gap-2 rounded-full bg-[#E60050] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#E60050]/20 hover:bg-[#CC0046]"
+                  onClick={() => handleNavClick("#contact")}
+                  className="btn-brand-primary flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
                 >
                   <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Book an Appointment</span>
@@ -157,7 +202,7 @@ export function Navbar() {
                     <a
                       key={phone.display}
                       href={phone.href}
-                      className="flex items-center justify-center gap-1.5 rounded-full border border-[#8D0035]/20 bg-[#F8F3F5] px-3 py-2.5 text-xs font-semibold text-[#8D0035] transition-colors hover:bg-[#8D0035] hover:text-white"
+                      className="btn-brand-secondary flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold"
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{phone.display}</span>

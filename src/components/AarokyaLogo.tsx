@@ -44,16 +44,16 @@ export function AarokyaLogo({
         <span
           className={`font-serif font-semibold tracking-tight ${
             compact ? "text-lg" : "text-lg sm:text-[1.35rem]"
-          } ${isLight ? "text-white" : "text-[#111111]"}`}
+          } ${isLight ? "text-white" : "text-brand-foreground"}`}
         >
           Aarokya{" "}
-          <span className={isLight ? "text-[#FF8AB3]" : "text-[#E60050]"}>
+          <span className={isLight ? "text-brand-light" : "text-brand-primary"}>
             Dental Care
           </span>
         </span>
         <span
           className={`mt-1 text-[9px] font-medium uppercase tracking-[0.2em] sm:text-[10px] ${
-            isLight ? "text-white/75" : "text-[#8D0035]/80"
+            isLight ? "text-white/80" : "text-brand-dark/85"
           }`}
         >
           Dental Implant &amp; Orthodontic Center

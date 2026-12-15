@@ -16,8 +16,10 @@ export interface ParallaxSectionProps {
   ctaHref?: string;
   /** Local image path under /public used as the fixed parallax background */
   backgroundImage?: string;
-  /** Semi-transparent dark blue overlay CSS color */
-  overlayColor?: string;
+  /** Start color for deep burgundy gradient overlay */
+  overlayStart?: string;
+  /** End color for primary burgundy gradient overlay */
+  overlayEnd?: string;
   /** Accessible landmark label */
   ariaLabel?: string;
   /** Optional HTML id for anchor navigation */
@@ -32,13 +34,15 @@ export function ParallaxSection({
   ctaLabel = "Get in Touch",
   ctaHref = "#contact",
   backgroundImage = "/images/parallax-banner-smile.jpg",
-  overlayColor = "rgba(86, 0, 59, 0.78)",
+  overlayStart = "rgba(82, 0, 35, 0.88)",
+  overlayEnd = "rgba(160, 5, 65, 0.78)",
   ariaLabel = "Aarokya Dental Care Smile Philosophy",
   id,
 }: ParallaxSectionProps) {
   const sectionStyle = {
     "--parallax-bg-image": `url("${backgroundImage}")`,
-    "--parallax-overlay": overlayColor,
+    "--parallax-overlay-start": overlayStart,
+    "--parallax-overlay-end": overlayEnd,
   } as React.CSSProperties;
 
   return (
@@ -48,14 +52,22 @@ export function ParallaxSection({
       style={sectionStyle}
       className="parallax-section isolate px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
     >
-      {/* Subtle architectural edge dividers */}
+      {/* Subtle burgundy gradient edge transitions */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-brand-deep/45 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-deep/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-light/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-brand-light/70 to-transparent"
       />
 
       {/* Subtle decorative architectural corner accents */}
@@ -63,20 +75,16 @@ export function ParallaxSection({
         aria-hidden="true"
         className="pointer-events-none absolute inset-4 sm:inset-7 lg:inset-10"
       >
-        {/* Top-left corner */}
-        <span className="absolute left-0 top-0 h-7 w-7 border-l-2 border-t-2 border-white/35 sm:h-10 sm:w-10" />
-        {/* Top-right corner */}
-        <span className="absolute right-0 top-0 h-7 w-7 border-r-2 border-t-2 border-white/35 sm:h-10 sm:w-10" />
-        {/* Bottom-left corner */}
-        <span className="absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-white/35 sm:h-10 sm:w-10" />
-        {/* Bottom-right corner */}
-        <span className="absolute bottom-0 right-0 h-7 w-7 border-b-2 border-r-2 border-white/35 sm:h-10 sm:w-10" />
+        <span className="absolute left-0 top-0 h-7 w-7 border-l-2 border-t-2 border-brand-light/55 sm:h-10 sm:w-10" />
+        <span className="absolute right-0 top-0 h-7 w-7 border-r-2 border-t-2 border-brand-light/55 sm:h-10 sm:w-10" />
+        <span className="absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-brand-light/55 sm:h-10 sm:w-10" />
+        <span className="absolute bottom-0 right-0 h-7 w-7 border-b-2 border-r-2 border-brand-light/55 sm:h-10 sm:w-10" />
       </div>
 
       {/* Centered Content */}
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/95 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-light/40 bg-brand-deep/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white backdrop-blur-sm">
             {eyebrow}
           </span>
         )}
@@ -86,13 +94,13 @@ export function ParallaxSection({
           {headingAccent && (
             <>
               {" "}
-              <span className="italic text-[#CFE9FA]">{headingAccent}</span>
+              <span className="italic text-brand-light">{headingAccent}</span>
             </>
           )}
         </h2>
 
         {description && (
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/92 sm:text-lg sm:leading-8">
             {description}
           </p>
         )}
@@ -101,7 +109,7 @@ export function ParallaxSection({
           <div className="mt-9 flex justify-center">
             <a
               href={ctaHref}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#00375A] shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E8F4FC] hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#00375A] sm:px-9 sm:py-4 sm:text-[15px]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-brand-primary shadow-xl shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-soft hover:text-brand-dark hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep sm:px-9 sm:py-4 sm:text-[15px]"
             >
               <span>{ctaLabel}</span>
               <ArrowRight

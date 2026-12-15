@@ -1,14 +1,32 @@
 @import "tailwindcss";
 
+:root {
+  --brand-primary: #A00541;
+  --brand-dark: #760331;
+  --brand-deep: #520023;
+  --brand-medium: #C21A60;
+  --brand-light: #E8A0BD;
+  --brand-soft: #F8E8EF;
+  --background: #FFFFFF;
+  --background-warm: #FFF9FB;
+  --foreground: #171217;
+  --muted: #777078;
+  --border: #EADDE3;
+}
+
 @theme inline {
-  --color-brand-pink: #E60050;
-  --color-brand-pink-hover: #CC0046;
-  --color-brand-burgundy: #8D0035;
-  --color-brand-burgundy-dark: #6D0029;
-  --color-brand-white: #FFFFFF;
-  --color-brand-charcoal: #111111;
-  --color-brand-blush: #F8F3F5;
-  --color-brand-grey: #F4F4F6;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-medium: var(--brand-medium);
+  --color-brand-light: var(--brand-light);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-bg: var(--background);
+  --color-brand-warm: var(--background-warm);
+  --color-brand-foreground: var(--foreground);
+  --color-brand-muted: var(--muted);
+  --color-brand-border: var(--border);
+  --color-brand-grey: #F4F1F3;
 
   --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -20,8 +38,8 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
-  color: #111111;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -29,12 +47,11 @@ body {
 }
 
 ::selection {
-  background-color: rgba(230, 0, 80, 0.16);
-  color: #8D0035;
+  background-color: rgba(160, 5, 65, 0.16);
+  color: var(--brand-dark);
 }
 
 @keyframes float-slow {
-
   0%,
   100% {
     transform: translate3d(0, 0, 0);
@@ -46,7 +63,6 @@ body {
 }
 
 @keyframes float-reverse {
-
   0%,
   100% {
     transform: translate3d(0, 0, 0);
@@ -65,33 +81,64 @@ body {
   animation: float-reverse 10s ease-in-out infinite;
 }
 
+.btn-brand-primary,
 .btn-luxury-pink {
-  background-color: #E60050;
-  color: #FFFFFF;
+  background-color: var(--brand-primary);
+  color: var(--background);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.25s ease,
     box-shadow 0.28s ease;
-  box-shadow: 0 10px 26px -8px rgba(230, 0, 80, 0.42);
+  box-shadow: 0 12px 28px -10px rgba(160, 5, 65, 0.45);
 }
 
+.btn-brand-primary:hover,
 .btn-luxury-pink:hover {
-  background-color: #CC0046;
+  background-color: var(--brand-dark);
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -8px rgba(230, 0, 80, 0.5);
+  box-shadow: 0 18px 36px -10px rgba(118, 3, 49, 0.52);
 }
 
+.btn-brand-primary:active,
 .btn-luxury-pink:active {
+  transform: translateY(0);
+}
+
+.btn-brand-secondary {
+  background-color: var(--background);
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-primary);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.btn-brand-secondary:hover {
+  background-color: var(--brand-soft);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px rgba(160, 5, 65, 0.28);
+}
+
+.btn-brand-secondary:active {
   transform: translateY(0);
 }
 
 .parallax-section {
   position: relative;
-  min-height: 420px;
+  min-height: 440px;
   width: 100%;
   background-image:
-    linear-gradient(rgba(90, 0, 65, 0.78), rgba(90, 0, 68, 0.78)),
-    var(--parallax-bg-image, url("/images/why-choose-clinic.jpg"));
+    linear-gradient(
+      135deg,
+      var(--parallax-overlay-start, rgba(82, 0, 35, 0.88)) 0%,
+      var(--parallax-overlay-end, rgba(160, 5, 65, 0.78)) 100%
+    ),
+    var(--parallax-bg-image, url("/images/parallax-banner-smile.jpg"));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -119,11 +166,17 @@ body {
     animation: none;
   }
 
+  .btn-brand-primary,
+  .btn-brand-primary:hover,
+  .btn-brand-primary:active,
   .btn-luxury-pink,
   .btn-luxury-pink:hover,
-  .btn-luxury-pink:active {
+  .btn-luxury-pink:active,
+  .btn-brand-secondary,
+  .btn-brand-secondary:hover,
+  .btn-brand-secondary:active {
     transform: none;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .parallax-section {

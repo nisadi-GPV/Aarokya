@@ -9,26 +9,28 @@ export function FeaturedTreatmentsSection() {
   return (
     <section
       id="featured-treatments"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F3F5]/45 to-white pt-10 pb-20 sm:pt-12 sm:pb-28 lg:pt-14 lg:pb-32"
+      className="relative overflow-hidden bg-gradient-to-b from-brand-soft/45 via-brand-warm to-white pt-10 pb-20 sm:pt-12 sm:pb-28 lg:pt-14 lg:pb-32"
     >
       <div className="mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
         {/* Section Heading */}
         <div className="mx-auto max-w-2xl text-center">
           <FadeUp>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E60050]/20 bg-[#F8F3F5] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#E60050]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-primary/25 bg-brand-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-brand-primary">
               Featured Treatments
             </span>
           </FadeUp>
 
           <FadeUp delay={0.08}>
-            <h2 className="mt-5 font-serif text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl lg:text-[2.9rem] lg:leading-[1.15]">
+            <h2 className="mt-5 font-serif text-3xl font-semibold tracking-tight text-brand-foreground sm:text-4xl lg:text-[2.9rem] lg:leading-[1.15]">
               Focused Care for{" "}
-              <span className="italic text-[#8D0035]">Lasting Confidence</span>
+              <span className="italic text-brand-primary">
+                Lasting Confidence
+              </span>
             </h2>
           </FadeUp>
 
           <FadeUp delay={0.14}>
-            <p className="mt-4 text-base leading-relaxed text-[#111111]/70 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-brand-foreground/75 sm:text-lg">
               A closer look at key treatments offered at Aarokya Dental Care to
               restore function, alignment, and brightness.
             </p>
@@ -51,10 +53,10 @@ export function FeaturedTreatmentsSection() {
                     isImageRight ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  {/* Decorative architectural accent */}
+                  {/* Soft burgundy decorative border frame */}
                   <div
                     aria-hidden="true"
-                    className={`absolute -bottom-4 hidden h-[85%] w-[85%] rounded-[2rem] border border-[#8D0035]/15 bg-[#F8F3F5] sm:block ${
+                    className={`absolute -bottom-4 hidden h-[85%] w-[85%] rounded-[2rem] border-2 border-brand-primary/20 bg-brand-soft sm:block ${
                       isImageRight ? "-right-4" : "-left-4"
                     }`}
                   />
@@ -64,12 +66,12 @@ export function FeaturedTreatmentsSection() {
                     alt={treatment.imageAlt}
                     sizes="(max-width: 1024px) 100vw, 48vw"
                     offset={28}
-                    className="relative aspect-[4/3] w-full rounded-[2rem] bg-[#F8F3F5] shadow-[0_24px_56px_-20px_rgba(17,17,17,0.18)]"
+                    className="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-soft shadow-[0_24px_56px_-20px_rgba(82,0,35,0.22)] ring-1 ring-brand-primary/15"
                   />
 
-                  {/* Subtle floating editorial number badge */}
+                  {/* Burgundy floating editorial number badge */}
                   <div
-                    className={`absolute top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/92 font-serif text-base font-semibold text-[#8D0035] shadow-md backdrop-blur-md ${
+                    className={`absolute top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary font-serif text-base font-semibold text-white shadow-lg shadow-brand-deep/25 ring-4 ring-white/90 ${
                       isImageRight ? "left-5" : "right-5"
                     }`}
                   >
@@ -84,19 +86,23 @@ export function FeaturedTreatmentsSection() {
                   }`}
                 >
                   <FadeUp delay={0.05}>
-                    <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E60050]">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-primary">
+                      <span
+                        aria-hidden="true"
+                        className="h-[2px] w-6 rounded-full bg-brand-primary"
+                      />
                       {treatment.subtitle}
                     </span>
                   </FadeUp>
 
                   <FadeUp delay={0.12}>
-                    <h3 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
+                    <h3 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-brand-deep sm:text-4xl">
                       {treatment.title}
                     </h3>
                   </FadeUp>
 
                   <FadeUp delay={0.18}>
-                    <p className="mt-5 text-base leading-relaxed text-[#111111]/74 sm:text-[17px] sm:leading-8">
+                    <p className="mt-5 text-base leading-relaxed text-brand-foreground/78 sm:text-[17px] sm:leading-8">
                       {treatment.description}
                     </p>
                   </FadeUp>
@@ -106,10 +112,10 @@ export function FeaturedTreatmentsSection() {
                       {treatment.details.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-[#111111]/75"
+                          className="flex items-start gap-2.5 text-sm text-brand-foreground/82"
                         >
                           <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#E60050]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
@@ -122,7 +128,7 @@ export function FeaturedTreatmentsSection() {
                     <div className="mt-8">
                       <a
                         href="#contact"
-                        className="btn-luxury-pink group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#E60050] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-md shadow-[#E60050]/25 hover:bg-[#CC0046] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8D0035] focus-visible:ring-offset-2 sm:w-auto"
+                        className="btn-brand-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2 sm:w-auto"
                       >
                         <span>Enquire Now</span>
                         <ArrowRight

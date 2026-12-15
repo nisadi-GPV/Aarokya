@@ -22,7 +22,7 @@ export function ParallaxBanner() {
     <section
       ref={bannerRef}
       aria-label="Aarokya Dental Care Smile Philosophy"
-      className="relative isolate flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-[#8D0035] py-24 sm:min-h-[540px] sm:py-32 lg:min-h-[600px]"
+      className="relative isolate flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-brand-deep py-24 sm:min-h-[540px] sm:py-32 lg:min-h-[600px]"
     >
       {/* Parallax Background Photograph */}
       <motion.div
@@ -38,30 +38,30 @@ export function ParallaxBanner() {
         />
       </motion.div>
 
-      {/* Deep Burgundy & Charcoal Translucent Overlay for Luxury Contrast */}
+      {/* Deep Burgundy (#520023) & Primary Burgundy (#A00541) Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#6D0029]/86 via-[#8D0035]/76 to-[#111111]/72"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep/90 via-brand-primary/80 to-brand-dark/88"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(230,0,80,0.18)_0%,rgba(17,17,17,0.45)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(194,26,96,0.22)_0%,rgba(82,0,35,0.55)_100%)]"
       />
 
-      {/* Subtle architectural top & bottom accent lines */}
+      {/* Subtle architectural top & bottom burgundy-light accent lines */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-light/70 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-brand-light/70 to-transparent"
       />
 
       {/* Centered Editorial Content */}
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <FadeUp>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/95 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-light/35 bg-brand-deep/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white backdrop-blur-sm">
             Aarokya Dental Care
           </span>
         </FadeUp>
@@ -69,12 +69,12 @@ export function ParallaxBanner() {
         <FadeUp delay={0.1}>
           <h2 className="mt-6 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             Your Smile. Your Confidence.{" "}
-            <span className="italic text-[#FFD1E1]">Our Care.</span>
+            <span className="italic text-brand-light">Our Care.</span>
           </h2>
         </FadeUp>
 
         <FadeUp delay={0.18}>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg sm:leading-8">
             Every smile tells a story. Let us help you keep yours healthy and
             beautiful.
           </p>
@@ -84,7 +84,7 @@ export function ParallaxBanner() {
           <div className="mt-10 flex justify-center">
             <a
               href="#contact"
-              className="btn-luxury-pink group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#8D0035] shadow-xl shadow-black/25 transition-colors hover:bg-[#E60050] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#8D0035] sm:text-[15px]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-brand-primary shadow-xl shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-soft hover:text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep sm:text-[15px]"
             >
               <span>Get in Touch</span>
               <ArrowRight
