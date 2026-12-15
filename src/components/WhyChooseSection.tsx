@@ -22,7 +22,7 @@ export function WhyChooseSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative overflow-hidden bg-white py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-white pt-20 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14"
     >
       <div className="mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">

@@ -9,7 +9,7 @@ export function FeaturedTreatmentsSection() {
   return (
     <section
       id="featured-treatments"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F3F5]/45 to-white py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F3F5]/45 to-white pt-10 pb-20 sm:pt-12 sm:pb-28 lg:pt-14 lg:pb-32"
     >
       <div className="mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
         {/* Section Heading */}
