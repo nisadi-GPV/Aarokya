@@ -50,7 +50,7 @@ export function HeroSection() {
         <div className="animate-float-reverse hidden lg:block absolute left-[41%] top-32 h-14 w-14 rounded-full border border-[#8D0035]/20" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 md:py-14 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
+      <div className="relative mx-auto grid w-full max-w-[1680px] grid-cols-1 items-center gap-10 px-3 py-10 sm:px-5 md:py-14 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-12 xl:px-12">
         {/* Left Column: Editorial Typography (~42% / 5 of 12 cols) */}
         <div className="relative z-10 flex flex-col justify-center lg:col-span-5">
           {/* Small Brand Label */}
@@ -188,12 +188,12 @@ export function HeroSection() {
               className="relative h-full w-full will-change-transform"
             >
               <Image
-                src="/images/hero-smile.jpg"
-                alt="Woman with a radiant, healthy natural smile representing Aarokya Dental Care"
+                src="/images/hero.jpg"
+                alt="Close-up of a healthy, bright smile during a precision dental examination at Aarokya Dental Care"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-top"
+                className="object-cover object-center"
               />
             </motion.div>
 

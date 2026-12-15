@@ -31,7 +31,7 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-black/20 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+      <div className="relative mx-auto max-w-[1680px] px-3 pb-10 pt-16 sm:px-5 lg:px-10 lg:pt-20 xl:px-12">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Identity Column */}
           <div className="lg:col-span-5">
@@ -151,7 +151,15 @@ export function Footer() {
             &copy; {currentYear} {CLINIC_INFO.name}. All rights reserved.
           </p>
           <p className="text-white/60">
-            {CLINIC_INFO.tagline} &bull; {CLINIC_INFO.address}
+            Powered by{" "}
+            <a
+              href="https://globalpearlventures.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/85 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Global Pearl Ventures
+            </a>
           </p>
         </div>
       </div>

@@ -85,7 +85,7 @@ export function ServicesSection({ onSelectTreatment }: ServicesSectionProps) {
         className="pointer-events-none absolute -left-24 bottom-16 h-80 w-80 rounded-full bg-[#8D0035]/6 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
           <FadeUp>

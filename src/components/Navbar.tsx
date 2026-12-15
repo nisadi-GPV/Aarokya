@@ -51,7 +51,7 @@ export function Navbar() {
 
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-20 max-w-[1680px] items-center justify-between px-3 sm:px-5 lg:px-10 xl:px-12"
       >
         {/* Left: Aarokya Dental Care Logo */}
         <a
@@ -126,7 +126,7 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="border-t border-[#E60050]/10 bg-white shadow-2xl lg:hidden"
           >
-            <div className="mx-auto max-w-7xl px-5 py-6">
+            <div className="mx-auto max-w-[1680px] px-3 py-6 sm:px-5">
               <ul className="flex flex-col space-y-1">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>

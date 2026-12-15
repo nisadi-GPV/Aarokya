@@ -11,7 +11,7 @@ export function FeaturedTreatmentsSection() {
       id="featured-treatments"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F3F5]/45 to-white py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1680px] px-3 sm:px-5 lg:px-10 xl:px-12">
         {/* Section Heading */}
         <div className="mx-auto max-w-2xl text-center">
           <FadeUp>

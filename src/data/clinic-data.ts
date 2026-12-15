@@ -301,7 +301,7 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
       "Tailored approach to help achieve an even, natural-looking brightness",
       "Practical aftercare guidance to help maintain your brighter smile",
     ],
-    image: "/images/treatment-whitening.jpg",
+    image: "/images/whitening.jpg",
     imageAlt:
       "Luminous, natural bright smile representing professional teeth whitening care",
     relatedService: "Teeth Bleaching",
