@@ -302,6 +302,32 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
     image: "/images/treatment-orthodontics.jpg",
     imageAlt:
       "Confident smile showcasing well-aligned teeth through orthodontic treatment",
+    gallery: [
+      {
+        src: "/images/treatment-orthodontics.jpg",
+        alt: "Confident smile showcasing well-aligned teeth through orthodontic treatment",
+      },
+      {
+        src: "/images/Orthodontic 1.jpg",
+        alt: "Orthodontic treatment clinical showcase view 1 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Orthodontic 2.jpg",
+        alt: "Orthodontic treatment clinical showcase view 2 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Orthodontic 3.jpg",
+        alt: "Orthodontic treatment clinical showcase view 3 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Orthodontic 4.jpg",
+        alt: "Orthodontic treatment clinical showcase view 4 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Orthodontic 5.jpg",
+        alt: "Orthodontic treatment clinical showcase view 5 at Aarokya Dental Care",
+      },
+    ],
     relatedService: "Teeth Alignment / Clip Treatment",
   },
   {
@@ -319,6 +345,32 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
     image: "/images/treatment-root-canal.jpg",
     imageAlt:
       "Calm, attentive dentist examining a comfortable patient during dental care",
+    gallery: [
+      {
+        src: "/images/treatment-root-canal.jpg",
+        alt: "Calm, attentive dentist examining a comfortable patient during dental care",
+      },
+      {
+        src: "/images/Root Canal 1.jpg",
+        alt: "Root canal treatment clinical showcase view 1 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Root Canal 2.jpg",
+        alt: "Root canal treatment clinical showcase view 2 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Root Canal 3.jpg",
+        alt: "Root canal treatment clinical showcase view 3 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Root Canal 4.jpg",
+        alt: "Root canal treatment clinical showcase view 4 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Root Canal 5.jpg",
+        alt: "Root canal treatment clinical showcase view 5 at Aarokya Dental Care",
+      },
+    ],
     relatedService: "Root Canal Treatment",
   },
   {
