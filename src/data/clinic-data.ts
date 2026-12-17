@@ -388,6 +388,32 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
     image: "/images/whitening.jpg",
     imageAlt:
       "Luminous, natural bright smile representing professional teeth whitening care",
+    gallery: [
+      {
+        src: "/images/treatment-whitening.jpg",
+        alt: "Luminous, natural bright smile representing professional teeth whitening care",
+      },
+      {
+        src: "/images/Teeth Whitening 1.jpg",
+        alt: "Teeth whitening clinical showcase view 1 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Teeth Whitening 2.jpg",
+        alt: "Teeth whitening clinical showcase view 2 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Teeth Whitening 3.jpg",
+        alt: "Teeth whitening clinical showcase view 3 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Teeth Whitening 4.jpg",
+        alt: "Teeth whitening clinical showcase view 4 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/Teeth Whitening 5.jpg",
+        alt: "Teeth whitening clinical showcase view 5 at Aarokya Dental Care",
+      },
+    ],
     relatedService: "Teeth Bleaching",
   },
 ];
