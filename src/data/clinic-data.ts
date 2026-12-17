@@ -30,6 +30,11 @@ export interface DentalService {
   icon: ServiceIconKey;
 }
 
+export interface FeaturedTreatmentImage {
+  src: string;
+  alt: string;
+}
+
 export interface FeaturedTreatment {
   id: string;
   number: string;
@@ -39,6 +44,7 @@ export interface FeaturedTreatment {
   details: string[];
   image: string;
   imageAlt: string;
+  gallery?: FeaturedTreatmentImage[];
   relatedService: string;
 }
 
@@ -253,6 +259,32 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
     image: "/images/treatment-implants.jpg",
     imageAlt:
       "Dental implant consultation model and treatment planning at Aarokya Dental Care",
+    gallery: [
+      {
+        src: "/images/treatment-implants.jpg",
+        alt: "Dental implant consultation model and treatment planning at Aarokya Dental Care",
+      },
+      {
+        src: "/images/implant 1.jpg",
+        alt: "Dental implant clinical showcase view 1 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/implant 2.jpg",
+        alt: "Dental implant clinical showcase view 2 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/implant 3.jpg",
+        alt: "Dental implant clinical showcase view 3 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/implant 4.jpg",
+        alt: "Dental implant clinical showcase view 4 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/implant 5.jpg",
+        alt: "Dental implant clinical showcase view 5 at Aarokya Dental Care",
+      },
+    ],
     relatedService: "Dental Implants",
   },
   {

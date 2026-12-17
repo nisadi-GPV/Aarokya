@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FEATURED_TREATMENTS } from "@/data/clinic-data";
 import { FadeUp, ParallaxFrame } from "./MotionPrimitives";
+import { TreatmentImageScroller } from "./TreatmentImageScroller";
 
 export function FeaturedTreatmentsSection() {
   return (
@@ -61,17 +62,27 @@ export function FeaturedTreatmentsSection() {
                     }`}
                   />
 
-                  <ParallaxFrame
-                    src={treatment.image}
-                    alt={treatment.imageAlt}
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    offset={28}
-                    className="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-soft shadow-[0_24px_56px_-20px_rgba(82,0,35,0.22)] ring-1 ring-brand-primary/15"
-                  />
+                  {treatment.gallery && treatment.gallery.length > 1 ? (
+                    <TreatmentImageScroller
+                      images={treatment.gallery}
+                      title={treatment.title}
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      offset={28}
+                      className="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-soft shadow-[0_24px_56px_-20px_rgba(82,0,35,0.22)] ring-1 ring-brand-primary/15"
+                    />
+                  ) : (
+                    <ParallaxFrame
+                      src={treatment.image}
+                      alt={treatment.imageAlt}
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      offset={28}
+                      className="relative aspect-[4/3] w-full rounded-[2rem] bg-brand-soft shadow-[0_24px_56px_-20px_rgba(82,0,35,0.22)] ring-1 ring-brand-primary/15"
+                    />
+                  )}
 
                   {/* Burgundy floating editorial number badge */}
                   <div
-                    className={`absolute top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary font-serif text-base font-semibold text-white shadow-lg shadow-brand-deep/25 ring-4 ring-white/90 ${
+                    className={`pointer-events-none absolute top-5 z-20 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary font-serif text-base font-semibold text-white shadow-lg shadow-brand-deep/25 ring-4 ring-white/90 ${
                       isImageRight ? "left-5" : "right-5"
                     }`}
                   >
