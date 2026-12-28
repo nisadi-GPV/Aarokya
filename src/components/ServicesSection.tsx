@@ -2,51 +2,30 @@
 
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Activity,
-  ArrowUpRight,
-  Baby,
-  Crown,
-  Gem,
-  HeartPulse,
-  Layers,
-  Scissors,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
-  Stethoscope,
-  Sun,
-  ThermometerSnowflake,
-  Wrench,
-  Zap,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   DENTAL_SERVICES,
   SERVICE_CATEGORIES,
   type ServiceCategory,
-  type ServiceIconKey,
 } from "@/data/clinic-data";
 import { FadeUp } from "./MotionPrimitives";
 
-const SERVICE_ICONS: Record<
-  ServiceIconKey,
-  React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
-> = {
-  scissors: Scissors,
-  "shield-check": ShieldCheck,
-  sparkles: Sparkles,
-  activity: Activity,
-  crown: Crown,
-  "sliders-horizontal": SlidersHorizontal,
-  sun: Sun,
-  layers: Layers,
-  "thermometer-snowflake": ThermometerSnowflake,
-  "heart-pulse": HeartPulse,
-  wrench: Wrench,
-  baby: Baby,
-  gem: Gem,
-  zap: Zap,
-  stethoscope: Stethoscope,
+const SERVICE_CARD_BACKGROUNDS: Record<number, string> = {
+  0: "/images/service%201.jpg",
+  1: "/images/service%202.jpg",
+  2: "/images/service%203.jpg",
+  3: "/images/service%204.jpg",
+  4: "/images/service%205.jpg",
+  5: "/images/service%206.jpg",
+  6: "/images/service%207.jpg",
+  7: "/images/service%208.jpg",
+  8: "/images/service%209.jpg",
+  9: "/images/service%2010.jpg",
+  10: "/images/service%2011.jpg",
+  11: "/images/service%2012.jpg",
+  12: "/images/service%2013.jpg",
+  13: "/images/service%2014.jpg",
+  14: "/images/service%2015.jpg",
 };
 
 interface ServicesSectionProps {
@@ -154,7 +133,11 @@ export function ServicesSection({ onSelectTreatment }: ServicesSectionProps) {
         {/* Responsive 15-Service Grid: 3 columns on desktop, 2 on tablet, 1 on small mobile */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {visibleServices.map((service, index) => {
-            const IconComponent = SERVICE_ICONS[service.icon];
+            const serviceIndex = DENTAL_SERVICES.findIndex(
+              (s) => s.id === service.id
+            );
+            const serviceNumber = String(serviceIndex + 1).padStart(2, "0");
+            const backgroundImageUrl = SERVICE_CARD_BACKGROUNDS[serviceIndex];
 
             return (
               <motion.article
@@ -172,41 +155,50 @@ export function ServicesSection({ onSelectTreatment }: ServicesSectionProps) {
                     : Math.min((index % 3) * 0.07, 0.21),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative flex flex-col justify-between rounded-2xl border border-brand-border bg-gradient-to-b from-white to-brand-warm p-6 shadow-[0_8px_28px_-12px_rgba(82,0,35,0.1)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-primary hover:shadow-[0_22px_40px_-16px_rgba(160,5,65,0.22)] sm:p-7"
+                style={{
+                  backgroundImage: `url("${backgroundImageUrl}")`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
+                }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-brand-primary/30 p-6 shadow-[0_10px_30px_-12px_rgba(82,0,35,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-primary hover:shadow-[0_24px_44px_-16px_rgba(160,5,65,0.32)] sm:p-7"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    {/* Soft Burgundy Icon Container */}
-                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand-primary ring-1 ring-brand-primary/15 transition-all duration-300 group-hover:scale-105 group-hover:bg-brand-primary group-hover:text-white group-hover:shadow-md group-hover:shadow-brand-primary/25">
-                      <IconComponent className="h-6 w-6" aria-hidden={true} />
-                    </div>
+                {/* Subtle dark burgundy-charcoal gradient overlay for text readability */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-deep/92 via-[#171217]/70 to-brand-deep/50 transition-opacity duration-300 group-hover:from-brand-deep/95 group-hover:via-[#171217]/65"
+                />
 
-                    <span className="rounded-full border border-brand-light/50 bg-brand-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-dark">
-                      {String(
-                        DENTAL_SERVICES.findIndex((s) => s.id === service.id) +
-                          1
-                      ).padStart(2, "0")}
+                <div className="relative z-10">
+                  {/* Top Header without Icon (Background-Image Service Cards) */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="h-[2px] w-8 rounded-full bg-brand-light/85 transition-all duration-300 group-hover:w-12 group-hover:bg-white"
+                    />
+                    <span className="rounded-full border border-white/30 bg-brand-deep/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+                      {serviceNumber}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-serif text-xl font-semibold text-brand-foreground transition-colors duration-200 group-hover:text-brand-primary">
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-white drop-shadow-xs">
                     {service.name}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-brand-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-white/90">
                     {service.shortDescription}
                   </p>
                 </div>
 
                 {/* Interactive Enquire Action */}
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-brand-border/80 pt-4">
-                  <span className="text-[11px] font-medium text-brand-dark/70">
+                <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-white/20 pt-4">
+                  <span className="text-[11px] font-medium text-white/85">
                     {service.category}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleEnquireClick(service.name)}
-                    className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-xs transition-colors duration-200 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2"
+                    className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm ring-1 ring-white/25 transition-colors duration-200 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
                   >
                     <span>Enquire</span>
                     <ArrowUpRight
