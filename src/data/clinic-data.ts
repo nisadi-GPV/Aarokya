@@ -416,4 +416,43 @@ export const FEATURED_TREATMENTS: FeaturedTreatment[] = [
     ],
     relatedService: "Teeth Bleaching",
   },
+  {
+    id: "paediatric-dental-treatment",
+    number: "05",
+    title: "Paediatric Dental Treatment",
+    subtitle: "Gentle Care for Growing Smiles",
+    description:
+      "Gentle, reassuring dental visits tailored to children's developing teeth and oral habits. We focus on making every appointment calm and positive so young patients feel comfortable while building healthy lifelong dental care routines.",
+    details: [
+      "Calm, child-friendly consultations designed to ease dental visits",
+      "Preventive guidance for healthy tooth growth and daily brushing habits",
+      "Gentle monitoring and care for milk teeth and emerging permanent teeth",
+    ],
+    image: "/images/paediatric 1.jpg",
+    imageAlt:
+      "Gentle paediatric dental care for children at Aarokya Dental Care",
+    gallery: [
+      {
+        src: "/images/paediatric 1.jpg",
+        alt: "Paediatric dental treatment clinical showcase view 1 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/paediatric 2.jpg",
+        alt: "Paediatric dental treatment clinical showcase view 2 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/paediatric 3.jpg",
+        alt: "Paediatric dental treatment clinical showcase view 3 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/paediatric 4.jpg",
+        alt: "Paediatric dental treatment clinical showcase view 4 at Aarokya Dental Care",
+      },
+      {
+        src: "/images/paediatric 5.jpg",
+        alt: "Paediatric dental treatment clinical showcase view 5 at Aarokya Dental Care",
+      },
+    ],
+    relatedService: "Paediatric Dental Treatment",
+  },
 ];
