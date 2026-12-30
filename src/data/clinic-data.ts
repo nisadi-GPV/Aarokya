@@ -60,10 +60,10 @@ export const CLINIC_INFO = {
   tagline: "Dental Implant & Orthodontic Center",
   address: "Petrol Shed Lane, Nelliyaddy",
   phones: [
-    { display: "074 070 2241", href: "tel:+94740702241" },
+    { display: "077 998 1914", href: "tel:+94779981914" },
     { display: "075 975 9827", href: "tel:+94759759827" },
   ],
-  email: "purushothaman22@gmail.com",
+  email: "aarokyadental@gmail.com",
 } as const;
 
 export const NAV_LINKS = [
